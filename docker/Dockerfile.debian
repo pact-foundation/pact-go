@@ -1,4 +1,4 @@
-ARG GO_VERSION=1.27@sha256:fe517acaa580cc7915457080f850c37e618b3c1e750f98b58fc6429b605147a1
+ARG GO_VERSION=1.27@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5
 FROM golang:${GO_VERSION}
 
 RUN apt-get update && apt-get install -y openjdk-21-jre file protobuf-compiler curl
