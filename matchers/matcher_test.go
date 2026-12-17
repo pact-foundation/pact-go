@@ -628,6 +628,10 @@ func TestMatch(t *testing.T) {
 		Integer int     `json:"integer" pact:"example=42"`
 		Float   float32 `json:"float"   pact:"example=6.66"`
 	}
+	type zeroNumberDTO struct {
+		Integer int     `json:"integer" pact:"example=0"`
+		Float   float64 `json:"float"   pact:"example=0"`
+	}
 	str := "str"
 	type args struct {
 		src any
@@ -713,6 +717,16 @@ func TestMatch(t *testing.T) {
 			want: StructMatcher{
 				"integer": Like(42),
 				"float":   Like(float32(6.66)),
+			},
+		},
+		{
+			name: "recursive case - struct with zero int and float examples",
+			args: args{
+				src: zeroNumberDTO{},
+			},
+			want: StructMatcher{
+				"integer": Like(0),
+				"float":   Like(float32(0)),
 			},
 		},
 		{
