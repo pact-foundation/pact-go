@@ -209,7 +209,7 @@ func TestStateHandlerMiddleware_ReturnsProviderStateValues(t *testing.T) {
 	mw(nil).ServeHTTP(rr, req)
 
 	assert.Equal(t, http.StatusOK, rr.Code)
-	assert.Equal(t, "application/json", rr.Header().Get("content-type"))
+	assert.Equal(t, "application/json", rr.Header().Get("Content-Type"))
 
 	var got models.ProviderStateResponse
 	require.NoError(t, json.Unmarshal(rr.Body.Bytes(), &got))

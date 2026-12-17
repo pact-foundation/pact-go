@@ -390,7 +390,7 @@ func stateHandlerMiddleware(stateHandlers models.StateHandlers, afterEach Hook) 
 				return
 			}
 
-			w.Header().Add("content-type", "application/json")
+			w.Header().Add("Content-Type", "application/json")
 			w.WriteHeader(http.StatusOK)
 			// TODO: return interal server error if unable to write ?
 			_, _ = w.Write(resBody)
