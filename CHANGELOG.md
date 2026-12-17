@@ -6,6 +6,13 @@ Releases from here on are generated automatically by [release-please](https://gi
 
 _Entries below this point were generated manually before the release-please migration._
 
+## [2.9.2](https://github.com/pact-foundation/pact-go/compare/v2.9.1...v2.9.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* **matchers:** stopped example=0 pact tags on numeric fields falling back to defaults ([#700](https://github.com/pact-foundation/pact-go/issues/700)) ([c784029](https://github.com/pact-foundation/pact-go/commit/c784029bfe3c6e2608e230a8b6027fca3040d5ad))
+
 ## [2.9.1](https://github.com/pact-foundation/pact-go/compare/v2.9.0...v2.9.1) (2026-11-17)
 
 
