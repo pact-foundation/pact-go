@@ -386,12 +386,12 @@ func match(srcType reflect.Type, params params) Matcher {
 		return Like(true)
 	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
 		reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
-		if params.number.integer != 0 {
+		if params.number.defined {
 			return Like(params.number.integer)
 		}
 		return Like(1)
 	case reflect.Float32, reflect.Float64:
-		if params.number.float != 0 {
+		if params.number.defined {
 			return Like(params.number.float)
 		}
 		return Like(defaultFloatExample)
@@ -413,6 +413,7 @@ type params struct {
 type numberParams struct {
 	integer int
 	float   float32
+	defined bool
 }
 type boolParams struct {
 	value   bool
@@ -459,12 +460,14 @@ func pluckParams(srcType reflect.Type, pactTag string) params {
 		if err != nil {
 			triggerInvalidPactTagPanic(pactTag, err)
 		}
+		params.number.defined = true
 	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64,
 		reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
 		_, err := fmt.Sscanf(pactTag, "example=%d", &params.number.integer)
 		if err != nil {
 			triggerInvalidPactTagPanic(pactTag, err)
 		}
+		params.number.defined = true
 	case reflect.Slice:
 		_, err := fmt.Sscanf(pactTag, "min=%d", &params.slice.min)
 		if err != nil {
