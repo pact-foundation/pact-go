@@ -102,19 +102,22 @@ func (p *httpMockProvider) ExecuteTest(t *testing.T, integrationTest func(MockSe
 	t.Helper()
 	log.Println("[DEBUG] pact verify")
 
+	// The port of this test's mock server is kept apart from p.config.Port, so a
+	// port the user configured is still there for the next test.
 	var err error
-	if p.config.AllowedMockServerPorts != "" && p.config.Port <= 0 {
-		p.config.Port, err = utils.FindPortInRange(p.config.AllowedMockServerPorts)
-	} else if p.config.Port <= 0 {
-		p.config.Port, err = 0, nil
+	port := p.config.Port
+	if p.config.AllowedMockServerPorts != "" && port <= 0 {
+		port, err = utils.FindPortInRange(p.config.AllowedMockServerPorts)
+	} else if port <= 0 {
+		port, err = 0, nil
 	}
 
 	if err != nil {
 		return errors.New("error: unable to find free port, mock server will fail to start")
 	}
 
-	p.config.Port, err = p.mockserver.Start(fmt.Sprintf("%s:%d", p.config.Host, p.config.Port), p.config.TLS)
-	defer p.reset()
+	port, err = p.mockserver.Start(fmt.Sprintf("%s:%d", p.config.Host, port), p.config.TLS)
+	defer p.reset(port)
 	if err != nil {
 		//nolint:wrapcheck // MockServer.Start returns the internal/native sentinels
 		// (ErrNoInteractions, ErrInvalidMockServerConfig, ...) whose text mirrors the
@@ -124,12 +127,12 @@ func (p *httpMockProvider) ExecuteTest(t *testing.T, integrationTest func(MockSe
 
 	// Run the integration test
 	err = integrationTest(MockServerConfig{
-		Port:      p.config.Port,
+		Port:      port,
 		Host:      p.config.Host,
 		TLSConfig: GetTLSConfigForTLSMockServer(),
 	})
 
-	res, mismatches := p.mockserver.Verify(p.config.Port, p.config.PactDir)
+	res, mismatches := p.mockserver.Verify(port, p.config.PactDir)
 	p.displayMismatches(t, mismatches)
 
 	if err != nil {
@@ -146,7 +149,7 @@ func (p *httpMockProvider) ExecuteTest(t *testing.T, integrationTest func(MockSe
 
 	p.mockserver.CleanupPlugins()
 
-	return p.writePact()
+	return p.writePact(port)
 }
 
 // configure applies the defaults for any unset consumer test configuration.
@@ -184,10 +187,9 @@ func (p *httpMockProvider) configure() {
 }
 
 // Clear state between tests.
-func (p *httpMockProvider) reset() {
-	p.mockserver.CleanupMockServer(p.config.Port)
+func (p *httpMockProvider) reset(port int) {
+	p.mockserver.CleanupMockServer(port)
 	p.mockserver.CleanupPlugins()
-	p.config.Port = 0
 	p.configure()
 }
 
@@ -309,13 +311,13 @@ func isTest(name, prefix string) bool {
 // writePact may be called after each interaction with a mock server is completed
 // the shared core is threadsafe and will merge, as long as the requests come from a single process
 // (that is, there isn't separate) instances of the FFI running simultaneously.
-func (p *httpMockProvider) writePact() error {
+func (p *httpMockProvider) writePact(port int) error {
 	log.Println("[DEBUG] write pact file")
-	if p.config.Port != 0 {
+	if port != 0 {
 		//nolint:wrapcheck // WritePactFile returns the internal/native sentinels
 		// (ErrUnableToWritePactFile, ErrMockServerNotfound, ...) whose text mirrors the
 		// pact_ffi return code.
-		return p.mockserver.WritePactFile(p.config.Port, p.config.PactDir)
+		return p.mockserver.WritePactFile(port, p.config.PactDir)
 	}
 	return errors.New("pact server not yet started")
 }
