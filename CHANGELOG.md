@@ -6,6 +6,15 @@ Releases from here on are generated automatically by [release-please](https://gi
 
 _Entries below this point were generated manually before the release-please migration._
 
+## [2.9.3](https://github.com/pact-foundation/pact-go/compare/v2.9.2...v2.9.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **consumer:** keep the configured mock server port for every test ([#703](https://github.com/pact-foundation/pact-go/issues/703)) ([66d434d](https://github.com/pact-foundation/pact-go/commit/66d434d1c6ee71385cfac094d83963a3e38bf2fd)), closes [#475](https://github.com/pact-foundation/pact-go/issues/475)
+* **deps:** update module github.com/ulikunitz/xz to v0.5.18 ([#691](https://github.com/pact-foundation/pact-go/issues/691)) ([2976d22](https://github.com/pact-foundation/pact-go/commit/2976d225ee811853a60dfa83f1bda62af4d6bb7d))
+* **deps:** update module google.golang.org/grpc to v1.86.0 ([#698](https://github.com/pact-foundation/pact-go/issues/698)) ([58dc214](https://github.com/pact-foundation/pact-go/commit/58dc214c70c8ccec9310d1062c4393819ea92644))
+
 ## [2.9.2](https://github.com/pact-foundation/pact-go/compare/v2.9.1...v2.9.2) (2026-12-17)
 
 
