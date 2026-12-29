@@ -2,7 +2,7 @@
 # GO_VERSION lets CI drive the version matrix through mise; the default tracks
 # the `go` directive in go.mod.
 go = "1.27.5"
-golangci-lint = "2.15.0"
+golangci-lint = "2.16.0"
 java = "temurin-25"
 protoc = "37.1"
 # Provides the `pact` binary: plugin installation and broker publishing.
